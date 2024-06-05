@@ -4,11 +4,11 @@ This server is set-up to run with an aggregation of OMERO and PFLU databases.
 
 In order to query the data, one needs to serve it.
 
-One way of serving it is through `fuseki-server` that can be configured for different OS.
+One way of serving it is through `fuseki-server` that can be configured for different OSs.
 
 In order to start the server simply type `fuseki-server`.
 
-`mpi.index` contains the aggregated databases references and ontologies from OMERO and PFLU.
+`mpi.html` contains the aggregated databases references and ontologies from OMERO and PFLU.
 
 ## Rebuilding the data
 
