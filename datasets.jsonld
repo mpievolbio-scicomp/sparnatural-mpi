@@ -1,0 +1,27 @@
+{
+  "type": "Catalog",
+  "service": [
+    {
+      "id": "http://localhost:3030/full_omero_ds/query",
+      "type": "DataService",
+      "title": {
+        "en" : "OMERO"
+      },
+      "endpointURL" : "http://localhost:3030/full_omero_ds/query",
+      "description": {
+        "en" : "OMERO"
+      }
+    },
+    {
+      "id": "http://pflu.evolbio.mpg.de/sparql",
+      "type": "DataService",
+      "title": {
+        "en" : "PFLU"
+      },
+      "endpointURL" : "http://pflu.evolbio.mpg.de/sparql",
+      "description": {
+        "en" : "PFLU"
+      }
+    }
+  ]
+}
