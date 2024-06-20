@@ -1,0 +1,383 @@
+@prefix : <http://pflu.evolbio.mpg.de/sparnaturalui#> .
+@prefix SO: <http://purl.obolibrary.org/obo/SO_> .
+@prefix CDS: <http://pflu.evolbio.mpg.de/web-services/content/v0.1/CDS/> .
+@prefix OBO: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix ssr: <http://semanticscience.org/resource/> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix Exon: <http://pflu.evolbio.mpg.de/web-services/content/v0.1/Exon/> .
+@prefix Gene: <http://pflu.evolbio.mpg.de/web-services/content/v0.1/Gene/> .
+@prefix edam: <http://edamontology.org/> .
+@prefix mRNA: <http://pflu.evolbio.mpg.de/web-services/content/v0.1/mRNA/> .
+@prefix pflu: <http://pflu.evolbio.mpg.de/web-services/content/v0.1/> .
+@prefix rRNA: <http://pflu.evolbio.mpg.de/web-services/content/v0.1/RRNA/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix tRNA: <http://pflu.evolbio.mpg.de/web-services/content/v0.1/TRNA/> .
+@prefix this: <http://pflu.evolbio.mpg.de/sparnaturalui/> .
+@prefix hydra: <http://www.w3.org/ns/hydra/core#> .
+@prefix tMRNA: <http://pflu.evolbio.mpg.de/web-services/content/v0.1/TmRNA/> .
+@prefix vocab: <http://pflu.evolbio.mpg.de/web-services/doc/v0.1#> .
+@prefix schema: <https://schema.org/> .
+@prefix tripal3: <http://pflu.evolbio.mpg.de/cv/lookup/local/> .
+@prefix Organism: <http://pflu.evolbio.mpg.de/web-services/content/v0.1/Organism/> .
+@prefix Stem_Loop: <http://pflu.evolbio.mpg.de/web-services/content/v0.1/Stem_Loop/> .
+@prefix Pseudogene: <http://pflu.evolbio.mpg.de/web-services/content/v0.1/Pseudogene/> .
+@prefix Transcript: <http://pflu.evolbio.mpg.de/web-services/content/v0.1/Transcript/> .
+@prefix Repeat_Region: <http://pflu.evolbio.mpg.de/web-services/content/v0.1/Repeat_Region/> .
+@prefix Signal_Peptide: <http://pflu.evolbio.mpg.de/web-services/content/v0.1/Signal_Peptide/> .
+@prefix Regulatory_Region: <http://pflu.evolbio.mpg.de/web-services/content/v0.1/Regulatory_Region/> .
+@prefix Pseudogenic_Transcript: <http://pflu.evolbio.mpg.de/web-services/content/v0.1/Pseudogenic_Transcript/> .
+@base <http://pflu.evolbio.mpg.de/sparnaturalui> .
+
+<http://pflu.evolbio.mpg.de/sparnaturalui> rdf:type owl:Ontology ;
+                                            owl:imports <http://data.sparna.fr/ontologies/sparnatural-config-core> ,
+                                                        <http://data.sparna.fr/ontologies/sparnatural-config-datasources> ,
+                                                        <http://purl.obolibrary.org/obo/so/2021-11-22/so.owl> .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://data.sparna.fr/ontologies/sparnatural-config-core#ListProperty
+<http://data.sparna.fr/ontologies/sparnatural-config-core#ListProperty> rdf:type owl:ObjectProperty .
+
+
+###  http://edamontology.org/data_0842
+edam:data_0842 rdf:type owl:ObjectProperty ;
+               rdfs:subPropertyOf <http://data.sparna.fr/ontologies/sparnatural-config-core#ListProperty> ;
+               rdfs:domain OBO:SO_0000316 ;
+               rdfs:range :Identifier ;
+               rdfs:label "Identifier" .
+
+
+###  http://edamontology.org/data_2091
+edam:data_2091 rdf:type owl:ObjectProperty ;
+               rdfs:subPropertyOf <http://data.sparna.fr/ontologies/sparnatural-config-core#ListProperty> ;
+               rdfs:label "ID" .
+
+
+###  http://pflu.evolbio.mpg.de/cv/lookup/local/gene
+tripal3:gene rdf:type owl:ObjectProperty ;
+             rdfs:subPropertyOf <http://data.sparna.fr/ontologies/sparnatural-config-core#ListProperty> ;
+             rdfs:domain OBO:SO_0000316 ;
+             rdfs:range :Text ;
+             rdfs:label "gene name" .
+
+
+###  http://pflu.evolbio.mpg.de/cv/lookup/local/locus_tag
+tripal3:locus_tag rdf:type owl:ObjectProperty ;
+                  rdfs:subPropertyOf <http://data.sparna.fr/ontologies/sparnatural-config-core#ListProperty> ;
+                  rdfs:domain OBO:SO_0000316 ;
+                  rdfs:range this:Locus_Tag ;
+                  rdfs:label "locus tag" .
+
+
+###  http://pflu.evolbio.mpg.de/cv/lookup/local/product
+tripal3:product rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf <http://data.sparna.fr/ontologies/sparnatural-config-core#ListProperty> ;
+                rdfs:domain OBO:SO_0000316 ;
+                rdfs:range :Text ;
+                rdfs:label "product" .
+
+
+###  http://pflu.evolbio.mpg.de/cv/lookup/local/protein_id
+tripal3:protein_id rdf:type owl:ObjectProperty ;
+                   rdfs:subPropertyOf <http://data.sparna.fr/ontologies/sparnatural-config-core#ListProperty> ;
+                   rdfs:domain OBO:SO_0000316 ;
+                   rdfs:range this:ProteinID ;
+                   rdfs:label "protein_id" .
+
+
+###  http://pflu.evolbio.mpg.de/cv/lookup/local/similarity
+tripal3:similarity rdf:type owl:ObjectProperty ;
+                   rdfs:subPropertyOf <http://data.sparna.fr/ontologies/sparnatural-config-core#ListProperty> ;
+                   rdfs:domain OBO:SO_0000316 ;
+                   rdfs:range :Text ;
+                   rdfs:label "similarity" .
+
+
+###  http://pflu.evolbio.mpg.de/sparnaturalui#birthDate
+:birthDate rdf:type owl:ObjectProperty ;
+           rdfs:subPropertyOf <http://data.sparna.fr/ontologies/sparnatural-config-core#TimeProperty-Date> ;
+           rdfs:range :Date ;
+           <http://data.sparna.fr/ontologies/sparnatural-config-core#enableOptional> "true"^^xsd:boolean ;
+           <http://data.sparna.fr/ontologies/sparnatural-config-core#sparqlString> "<http://dbpedia.org/ontology/birthDate>" ;
+           rdfs:label "birth date"@en ,
+                      "date de naissance"@fr .
+
+
+###  http://pflu.evolbio.mpg.de/sparnaturalui#creationYear
+:creationYear rdf:type owl:ObjectProperty ;
+              rdfs:subPropertyOf <http://data.sparna.fr/ontologies/sparnatural-config-core#TimeProperty-Year> ;
+              rdfs:range :Date ;
+              <http://data.sparna.fr/ontologies/sparnatural-config-core#sparqlString> "<http://dbpedia.org/ontology/creationYear>" ;
+              rdfs:label "année de création"@fr ,
+                         "creation year"@en .
+
+
+###  http://pflu.evolbio.mpg.de/sparnaturalui#deathYear
+:deathYear rdf:type owl:ObjectProperty ;
+           rdfs:subPropertyOf <http://data.sparna.fr/ontologies/sparnatural-config-core#TimeProperty-Year> ;
+           rdfs:range :Date ;
+           <http://data.sparna.fr/ontologies/sparnatural-config-core#enableOptional> "true"^^xsd:boolean ;
+           <http://data.sparna.fr/ontologies/sparnatural-config-core#sparqlString> "<http://dbpedia.org/ontology/deathDate>" ;
+           rdfs:label "année de décès"@fr ,
+                      "death year"@en .
+
+
+###  http://pflu.evolbio.mpg.de/sparnaturalui#description
+:description rdf:type owl:ObjectProperty ;
+             rdfs:subPropertyOf <http://data.sparna.fr/ontologies/sparnatural-config-core#SearchProperty> ;
+             rdfs:range :Text ;
+             <http://data.sparna.fr/ontologies/sparnatural-config-core#isMultilingual> "true"^^xsd:boolean ;
+             <http://data.sparna.fr/ontologies/sparnatural-config-core#sparqlString> "<http://www.w3.org/2000/01/rdf-schema#comment>" ;
+             rdfs:label "description"@en ,
+                        "description"@fr .
+
+
+###  http://pflu.evolbio.mpg.de/sparnaturalui#editeur
+:editeur rdf:type owl:ObjectProperty ;
+         rdfs:subPropertyOf <http://data.sparna.fr/ontologies/sparnatural-config-core#LiteralListProperty> ;
+         rdfs:range :Text ;
+         <http://data.sparna.fr/ontologies/sparnatural-config-core#sparqlString> "<http://fr.dbpedia.org/property/éditeur>" ;
+         <http://data.sparna.fr/ontologies/sparnatural-config-datasources#datasource> <http://data.sparna.fr/ontologies/sparnatural-config-datasources#literal_list_count> ;
+         rdfs:label "publisher"@en ,
+                    "éditeur"@fr .
+
+
+###  http://pflu.evolbio.mpg.de/sparnaturalui#label
+:label rdf:type owl:ObjectProperty ;
+       rdfs:subPropertyOf <http://data.sparna.fr/ontologies/sparnatural-config-core#SearchProperty> ;
+       rdfs:range :Text ;
+       <http://data.sparna.fr/ontologies/sparnatural-config-core#isMultilingual> "true"^^xsd:boolean ;
+       <http://data.sparna.fr/ontologies/sparnatural-config-core#sparqlString> "<http://www.w3.org/2000/01/rdf-schema#label>" ;
+       rdfs:label "name"@en ,
+                  "nom"@fr .
+
+
+###  http://pflu.evolbio.mpg.de/sparnaturalui#label_select-only
+:label_select-only rdf:type owl:ObjectProperty ;
+                   rdfs:subPropertyOf <http://data.sparna.fr/ontologies/sparnatural-config-core#NonSelectableProperty> ;
+                   rdfs:range :Text ;
+                   <http://data.sparna.fr/ontologies/sparnatural-config-core#isMultilingual> "true"^^xsd:boolean ;
+                   <http://data.sparna.fr/ontologies/sparnatural-config-core#sparqlString> "<http://www.w3.org/2000/01/rdf-schema#label>" ;
+                   rdfs:label "name"@en ,
+                              "nom"@fr .
+
+
+###  http://pflu.evolbio.mpg.de/sparnaturalui#situe_a
+:situe_a rdf:type owl:ObjectProperty ;
+         rdfs:subPropertyOf <http://data.sparna.fr/ontologies/sparnatural-config-core#MapProperty> ;
+         rdfs:range :Map ;
+         <http://data.sparna.fr/ontologies/sparnatural-config-core#sparqlService> <https://www.wikidata.org> ;
+         <http://data.sparna.fr/ontologies/sparnatural-config-core#sparqlString> "<http://www.wikidata.org/prop/direct/P625>" ;
+         rdfs:label "located at"@en ,
+                    "situé à"@fr .
+
+
+###  http://purl.obolibrary.org/obo/OBI_0100026
+OBO:OBI_0100026 rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf <http://data.sparna.fr/ontologies/sparnatural-config-core#ListProperty> ;
+                rdfs:domain OBO:SO_0000316 ;
+                rdfs:range OBO:OBI_0100026 .
+
+
+###  http://purl.obolibrary.org/obo/SBO_0000554
+OBO:SBO_0000554 rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf <http://data.sparna.fr/ontologies/sparnatural-config-core#ListProperty> ;
+                rdfs:domain OBO:SO_0000316 ;
+                rdfs:range this:DBXrefURI ,
+                           <http://purl.uniprot.org/core/Protein> .
+
+
+###  http://purl.uniprot.org/core/mnemonic
+<http://purl.uniprot.org/core/mnemonic> rdf:type owl:ObjectProperty ;
+                                        rdfs:subPropertyOf <http://data.sparna.fr/ontologies/sparnatural-config-core#ListProperty> ;
+                                        <http://data.sparna.fr/ontologies/sparnatural-config-core#sparqlService> <https://uniprot.org/uniprotkb> ;
+                                        <http://data.sparna.fr/ontologies/sparnatural-config-core#sparqlString> "<https://purl.uniprot.org/core/mnemonic>" ;
+                                        rdfs:label "Uniprot mnemonic" .
+
+
+###  http://semanticscience.org/resource/SIO_001166
+ssr:SIO_001166 rdf:type owl:ObjectProperty ;
+               rdfs:subPropertyOf <http://data.sparna.fr/ontologies/sparnatural-config-core#ListProperty> ;
+               rdfs:domain OBO:SO_0000316 ;
+               rdfs:range this:Annotation ;
+               <http://data.sparna.fr/ontologies/sparnatural-config-core#sparqlString> "<http://semanticscience.org/resource/SIO_001166>/<http://www.w3.org/ns/hydra/core#member>" ;
+               rdfs:label "GO annotation" .
+
+
+###  https://schema.org/name
+schema:name rdf:type owl:ObjectProperty ;
+            rdfs:subPropertyOf <http://data.sparna.fr/ontologies/sparnatural-config-core#ListProperty> ;
+            rdfs:domain OBO:SO_0000316 ;
+            rdfs:range :Text ;
+            rdfs:label "name" .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://pflu.evolbio.mpg.de/sparnaturalui#Category
+:Category rdf:type owl:Class ;
+          <http://data.sparna.fr/ontologies/sparnatural-config-core#defaultLabelProperty> :label_select-only ;
+          <http://data.sparna.fr/ontologies/sparnatural-config-core#faIcon> "fa-solid fa-palette" ;
+          <http://data.sparna.fr/ontologies/sparnatural-config-core#sparqlString> "<http://www.w3.org/2004/02/skos/core#Concept>" ;
+          <http://data.sparna.fr/ontologies/sparnatural-config-core#tooltip> "A wikipedia category"@en ,
+                                                                             "Une catégorie Wikipedia"@fr ;
+          rdfs:label "Category"@en ,
+                     "Catégorie"@fr .
+
+
+###  http://pflu.evolbio.mpg.de/sparnaturalui#Date
+:Date rdf:type owl:Class ;
+      rdfs:subClassOf rdfs:Literal ;
+      <http://data.sparna.fr/ontologies/sparnatural-config-core#faIcon> "fa-solid fa-calendar-alt" ;
+      <http://data.sparna.fr/ontologies/sparnatural-config-core#tooltip> "A date or a year"@en ,
+                                                                         "Une date ou une année"@fr ;
+      rdfs:label "Date"@en ,
+                 "Date"@fr .
+
+
+###  http://pflu.evolbio.mpg.de/sparnaturalui#Identifier
+:Identifier rdf:type owl:Class ;
+            rdfs:subClassOf rdfs:Literal ;
+            rdfs:label "Identifier" .
+
+
+###  http://pflu.evolbio.mpg.de/sparnaturalui#Map
+:Map rdf:type owl:Class ;
+     rdfs:subClassOf rdfs:Literal ;
+     <http://data.sparna.fr/ontologies/sparnatural-config-core#faIcon> "fa-solid fa-map" ;
+     <http://data.sparna.fr/ontologies/sparnatural-config-core#tooltip> "Position on a map, expressed as WKT datatype, queried in GeoSPARQL"@en ,
+                                                                        "Position sur une carte, exprimée en WKT, requếtée avec GeoSPARQL"@fr ;
+     rdfs:label "Position"@en ,
+                "Position"@fr .
+
+
+###  http://pflu.evolbio.mpg.de/sparnaturalui#Text
+:Text rdf:type owl:Class ;
+      rdfs:subClassOf rdfs:Literal ;
+      <http://data.sparna.fr/ontologies/sparnatural-config-core#faIcon> "fa-solid fa-font" ;
+      <http://data.sparna.fr/ontologies/sparnatural-config-core#tooltip> "An attribute, a property that describes the object, like a name or a description. <br/><br/>Use this to select the name of the object."@en ,
+                                                                         "Un attribut qui caractérise l'objet, comme un nom ou une description. <br/><br/>Choisissez ceci pour sélectionner le nom de l'objet"@fr ;
+      rdfs:label "Text"@en ,
+                 "Texte"@fr .
+
+
+###  http://pflu.evolbio.mpg.de/sparnaturalui/Annotation
+this:Annotation rdf:type owl:Class ;
+                rdfs:subClassOf rdfs:Literal ;
+                <http://data.sparna.fr/ontologies/sparnatural-config-core#faIcon> "fa-solid fa-gopuram" ;
+                rdfs:label "GO Annotation" .
+
+
+###  http://pflu.evolbio.mpg.de/sparnaturalui/DBXrefURI
+this:DBXrefURI rdf:type owl:Class ;
+               rdfs:subClassOf rdfs:Literal ;
+               <http://data.sparna.fr/ontologies/sparnatural-config-core#faIcon> "fa-solid fa-database" ;
+               rdfs:label "DBXref" .
+
+
+###  http://pflu.evolbio.mpg.de/sparnaturalui/Locus_Tag
+this:Locus_Tag rdf:type owl:Class ;
+               rdfs:subClassOf rdfs:Literal ;
+               <http://data.sparna.fr/ontologies/sparnatural-config-core#faIcon> "fa-solid fa-tag" ;
+               rdfs:label "Locus Tag" .
+
+
+###  http://pflu.evolbio.mpg.de/sparnaturalui/ProteinID
+this:ProteinID rdf:type owl:Class ;
+               rdfs:subClassOf rdfs:Literal ;
+               <http://data.sparna.fr/ontologies/sparnatural-config-core#faIcon> "fa-solid fa-id-card" ;
+               rdfs:label "Protein ID" .
+
+
+###  http://purl.obolibrary.org/obo/OBI_0100026
+OBO:OBI_0100026 rdf:type owl:Class ;
+                rdfs:subClassOf <http://data.sparna.fr/ontologies/sparnatural-config-core#SparnaturalClass> .
+
+
+###  http://purl.obolibrary.org/obo/SBO_0000554
+OBO:SBO_0000554 rdf:type owl:Class ;
+                rdfs:subClassOf hydra:Collection .
+
+
+###  http://purl.obolibrary.org/obo/SO_0000316
+OBO:SO_0000316 rdf:type owl:Class ;
+               rdfs:subClassOf <http://data.sparna.fr/ontologies/sparnatural-config-core#SparnaturalClass> ;
+               <http://data.sparna.fr/ontologies/sparnatural-config-core#defaultLabelProperty> "" ;
+               <http://data.sparna.fr/ontologies/sparnatural-config-core#faIcon> "fa-solid fa-dna" ;
+               rdfs:label "CDS" .
+
+
+###  http://purl.obolibrary.org/obo/SO_0000704
+OBO:SO_0000704 rdf:type owl:Class ;
+               rdfs:subClassOf <http://data.sparna.fr/ontologies/sparnatural-config-core#SparnaturalClass> ;
+               <http://data.sparna.fr/ontologies/sparnatural-config-core#faIcon> "fa-solid fa-dna" ;
+               rdfs:label "Gene" .
+
+
+###  http://purl.uniprot.org/core/Protein
+<http://purl.uniprot.org/core/Protein> rdf:type owl:Class ;
+                                       rdfs:subClassOf <http://data.sparna.fr/ontologies/sparnatural-config-core#NotInstantiatedClass> ;
+                                       rdfs:label "Protein" .
+
+
+###  http://www.w3.org/ns/hydra/core#Collection
+hydra:Collection rdf:type owl:Class .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://pflu.evolbio.mpg.de/sparnaturalui#tree_root_frenchPainters
+:tree_root_frenchPainters rdf:type owl:NamedIndividual ,
+                                   <http://data.sparna.fr/ontologies/sparnatural-config-datasources#SparqlTreeRootDatasource> ;
+                          <http://data.sparna.fr/ontologies/sparnatural-config-datasources#queryString> """PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?uri ?label ?hasChildren
+WHERE {
+  VALUES ?uri {<http://fr.dbpedia.org/resource/Catégorie:Peintre_français>}
+  ?uri skos:prefLabel ?label .
+  FILTER(lang(?label) = '' || lang(?label) = $lang)
+  BIND(true AS ?hasChildren)
+}""" .
+
+
+###  https://www.wikidata.org
+<https://www.wikidata.org> rdf:type owl:NamedIndividual ,
+                                    <http://www.w3.org/ns/sparql-service-description#Service> .
+
+
+###  https://sparql.uniprot.org/sparql
+<https://sparql.uniprot.org/sparql> rdf:type owl:NamedIndividual ,
+                                             owl:Thing ;
+                                    rdfs:label "UniProtKB" .
+
+
+###  https://uniprot.org/uniprotkb
+<https://uniprot.org/uniprotkb> rdf:type owl:NamedIndividual ,
+                                         <http://www.w3.org/ns/sparql-service-description#Service> ;
+                                <http://www.w3.org/ns/sparql-service-description#endpoint> <https://sparql.uniprot.org/sparql> .
+
+
+[ rdf:type <http://www.w3.org/ns/sparql-service-description#Service>
+] .
+
+#################################################################
+#    Annotations
+#################################################################
+
+OBO:OBI_0100026 <http://data.sparna.fr/ontologies/sparnatural-config-core#faIcon> "fa-solid fa-bacterium" ;
+                 rdfs:label "Organism" .
+
+
+OBO:SBO_0000554 <http://data.sparna.fr/ontologies/sparnatural-config-core#sparqlString> "<http://purl.obolibrary.org/obo/SBO_0000554>/<http://www.w3.org/ns/hydra/core#member>" ;
+                rdfs:label "dbxref" .
+
+
+###  Generated by the OWL API (version 4.5.26.2023-07-17T20:34:13Z) https://github.com/owlcs/owlapi
