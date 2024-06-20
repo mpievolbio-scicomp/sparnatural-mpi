@@ -1,0 +1,295 @@
+@prefix dash:   <http://datashapes.org/dash#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix shapes: <https://shacl-play.sparna.fr/shapes/> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+shapes:Annotation_Value
+        sh:maxCount  1 ;
+        sh:minCount  1 ;
+        sh:name      "Value"@en ;
+        sh:nodeKind  sh:Literal ;
+        sh:path      <http://www.openmicroscopy.org/rdf/2016-06/ome_core/Value> .
+
+shapes:MapAnnotation_Namespace
+        dash:propertyRole  dash:LabelRole ;
+        sh:in              ( "hms.harvard.edu/omero/forms/kvdata/MPB Annotations" "openmicroscopy.org/omero/client/mapAnnotation" "MDE" "hms.harvard.edu/omero/forms/kvdata/EvoCell Annotations" "hms.harvard.edu/omero/forms/kvdata/MPI Evolutionary Biology Annotation" "/MouseCT/Skyscan/File name convention" "/MouseCT/Skyscan/Reconstruction" "/MouseCT/Skyscan/Acquisition" "/MouseCT/" "/MouseCT/Skyscan/User" "/MouseCT/Skyscan/System" ) ;
+        sh:maxCount        1 ;
+        sh:minCount        1 ;
+        sh:name            "Namespace"@en ;
+        sh:nodeKind        sh:Literal ;
+        sh:path            <http://www.openmicroscopy.org/rdf/2016-06/ome_core/Namespace> .
+
+shapes:Pixels_TimeIncrement
+        sh:maxCount  1 ;
+        sh:name      "TimeIncrement"@en ;
+        sh:nodeKind  sh:BlankNode ;
+        sh:path      <http://www.openmicroscopy.org/rdf/2016-06/ome_core/TimeIncrement> .
+
+shapes:MapAnnotation_Map
+        sh:minCount  1 ;
+        sh:name      "Map"@en ;
+        sh:nodeKind  sh:BlankNode ;
+        sh:path      <http://www.openmicroscopy.org/rdf/2016-06/ome_core/Map> .
+
+shapes:MapAnnotation_P703
+        sh:maxCount  1 ;
+        sh:name      "P703"@en ;
+        sh:nodeKind  sh:IRI ;
+        sh:path      <http://www.wikidata.org/prop/direct/P703> .
+
+shapes:Project_hasPart
+        sh:class     <http://www.openmicroscopy.org/Schemas/OME/2016-06#Dataset> ;
+        sh:name      "hasPart"@en ;
+        sh:nodeKind  sh:IRI ;
+        sh:path      <http://purl.org/dc/terms/hasPart> .
+
+shapes:Pixels_SizeY  sh:maxCount  1 ;
+        sh:minCount  1 ;
+        sh:name      "SizeY"@en ;
+        sh:nodeKind  sh:Literal ;
+        sh:path      <http://www.openmicroscopy.org/rdf/2016-06/ome_core/SizeY> .
+
+shapes:Name  sh:maxCount  1 ;
+        sh:name      "Name"@en ;
+        sh:nodeKind  sh:Literal ;
+        sh:path      <http://www.openmicroscopy.org/rdf/2016-06/ome_core/Name> .
+
+shapes:Image_AcquisitionDate
+        sh:maxCount  1 ;
+        sh:name      "AcquisitionDate"@en ;
+        sh:nodeKind  sh:Literal ;
+        sh:path      <http://www.openmicroscopy.org/rdf/2016-06/ome_core/AcquisitionDate> .
+
+shapes:FileAnnotation
+        rdf:type        sh:NodeShape ;
+        rdfs:label      "File Annotation"@en ;
+        sh:property     shapes:Description , shapes:Annotation_Namespace , shapes:FileAnnotation_File ;
+        sh:targetClass  <http://www.openmicroscopy.org/Schemas/OME/2016-06#FileAnnotation> .
+
+shapes:Dataset  rdf:type  sh:NodeShape ;
+        rdfs:label      "Dataset"@en ;
+        sh:property     shapes:Unique_Name , shapes:Description , shapes:Dataset_isPartOf , shapes:Dataset_hasPart ;
+        sh:targetClass  <http://www.openmicroscopy.org/Schemas/OME/2016-06#Dataset> .
+
+shapes:Q35120_P703  sh:maxCount  1 ;
+        sh:name      "P703"@en ;
+        sh:nodeKind  sh:IRI ;
+        sh:path      <http://www.wikidata.org/prop/direct/P703> .
+
+shapes:XmlAnnotation  rdf:type  sh:NodeShape ;
+        rdfs:label      "Xml Annotation"@en ;
+        sh:property     shapes:XmlAnnotation_Value , shapes:Annotation_Namespace ;
+        sh:targetClass  <http://www.openmicroscopy.org/Schemas/OME/2016-06#XmlAnnotation> .
+
+shapes:Pixels_SizeX  sh:maxCount  1 ;
+        sh:minCount  1 ;
+        sh:name      "SizeX"@en ;
+        sh:nodeKind  sh:Literal ;
+        sh:path      <http://www.openmicroscopy.org/rdf/2016-06/ome_core/SizeX> .
+
+shapes:Image_series  sh:maxCount  1 ;
+        sh:minCount  1 ;
+        sh:name      "series"@en ;
+        sh:nodeKind  sh:Literal ;
+        sh:path      <http://www.openmicroscopy.org/TBD/omero/series> .
+
+shapes:Project  rdf:type  sh:NodeShape ;
+        rdfs:label      "Project"@en ;
+        sh:property     shapes:Unique_Name , shapes:Description , shapes:Project_hasPart ;
+        sh:targetClass  <http://www.openmicroscopy.org/Schemas/OME/2016-06#Project> .
+
+shapes:Dataset_isPartOf
+        sh:class     <http://www.openmicroscopy.org/Schemas/OME/2016-06#Project> ;
+        sh:maxCount  1 ;
+        sh:name      "isPartOf"@en ;
+        sh:nodeKind  sh:IRI ;
+        sh:path      <http://purl.org/dc/terms/isPartOf> .
+
+shapes:Annotation_Namespace
+        sh:hasValue  "openmicroscopy.org/omero/dimension/modulo" ;
+        sh:maxCount  1 ;
+        sh:minCount  1 ;
+        sh:name      "Namespace"@en ;
+        sh:nodeKind  sh:Literal ;
+        sh:path      <http://www.openmicroscopy.org/rdf/2016-06/ome_core/Namespace> .
+
+shapes:XmlAnnotation_Value
+        sh:in        ( "&lt;Modulo namespace=&quot;http://www.openmicroscopy.org/Schemas/Additions/2011-09&quot;&gt;&lt;ModuloAlongT End=&quot;31.0&quot; Start=&quot;0.0&quot; Step=&quot;1.0&quot; Type=&quot;phase&quot; TypeDescription=&quot;&quot;&gt;&lt;/Modulo&gt;" "&lt;Modulo namespace=&quot;http://www.openmicroscopy.org/Schemas/Additions/2011-09&quot;&gt;&lt;ModuloAlongT End=&quot;4.0&quot; Start=&quot;0.0&quot; Step=&quot;1.0&quot; Type=&quot;phase&quot; TypeDescription=&quot;&quot;/&gt;&lt;/Modulo&gt;" "&lt;Modulo namespace=&quot;http://www.openmicroscopy.org/Schemas/Additions/2011-09&quot;&gt;&lt;ModuloAlongT End=&quot;9.0&quot; Start=&quot;0.0&quot; Step=&quot;1.0&quot; Type=&quot;phase&quot; TypeDescription=&quot;&quot;/&gt;&lt;/Modulo&gt;" "&lt;Modulo namespace=&quot;http://www.openmicroscopy.org/Schemas/Additions/2011-09&quot;&gt;&lt;ModuloAlongT End=&quot;2.0&quot; Start=&quot;0.0&quot; Step=&quot;1.0&quot; Type=&quot;phase&quot; TypeDescription=&quot;&quot;/&gt;&lt;/Modulo&gt;" "&lt;Modulo namespace=&quot;http://www.openmicroscopy.org/Schemas/Additions/2011-09&quot;&gt;&lt;ModuloAlongT End=&quot;14.0&quot; Start=&quot;0.0&quot; Step=&quot;1.0&quot; Type=&quot;phase&quot; TypeDescription=&quot;&quot;/&gt;&lt;/Modulo&gt;" "&lt;Modulo namespace=&quot;http://www.openmicroscopy.org/Schemas/Additions/2011-09&quot;&gt;&lt;ModuloAlongT End=&quot;188.0&quot; Start=&quot;0.0&quot; Step=&quot;47.0&quot; Type=&quot;phase&quot; TypeDescription=&quot;&quot;/&gt;&lt;/Modulo&gt;" ) ;
+        sh:maxCount  1 ;
+        sh:minCount  1 ;
+        sh:name      "Value"@en ;
+        sh:nodeKind  sh:Literal ;
+        sh:path      <http://www.openmicroscopy.org/rdf/2016-06/ome_core/Value> .
+
+shapes:Pixels_PhysicalSizeZ
+        sh:maxCount  1 ;
+        sh:name      "PhysicalSizeZ"@en ;
+        sh:nodeKind  sh:BlankNode ;
+        sh:path      <http://www.openmicroscopy.org/rdf/2016-06/ome_core/PhysicalSizeZ> .
+
+shapes:Q35120_Map  sh:minCount  1 ;
+        sh:name      "Map"@en ;
+        sh:nodeKind  sh:BlankNode ;
+        sh:path      <http://www.openmicroscopy.org/rdf/2016-06/ome_core/Map> .
+
+shapes:ROI  rdf:type    sh:NodeShape ;
+        rdfs:label      "ROI"@en ;
+        sh:property     shapes:Name , shapes:Description , shapes:ROI_shapes ;
+        sh:targetClass  <http://www.openmicroscopy.org/Schemas/OME/2016-06#ROI> .
+
+shapes:Dataset_hasPart
+        sh:class     <http://www.openmicroscopy.org/Schemas/OME/2016-06#Image> ;
+        sh:name      "hasPart"@en ;
+        sh:nodeKind  sh:IRI ;
+        sh:path      <http://purl.org/dc/terms/hasPart> .
+
+shapes:Pixels_sha1  sh:maxCount  1 ;
+        sh:minCount  1 ;
+        sh:name      "sha1"@en ;
+        sh:nodeKind  sh:Literal ;
+        sh:path      <http://www.openmicroscopy.org/TBD/omero/sha1> .
+
+shapes:Image_isPartOf
+        sh:class     <http://www.openmicroscopy.org/Schemas/OME/2016-06#Dataset> ;
+        sh:maxCount  1 ;
+        sh:name      "isPartOf"@en ;
+        sh:nodeKind  sh:IRI ;
+        sh:path      <http://purl.org/dc/terms/isPartOf> .
+
+shapes:Pixels_PhysicalSizeY
+        sh:maxCount  1 ;
+        sh:name      "PhysicalSizeY"@en ;
+        sh:nodeKind  sh:BlankNode ;
+        sh:path      <http://www.openmicroscopy.org/rdf/2016-06/ome_core/PhysicalSizeY> .
+
+shapes:Pixels_SignificantBits
+        sh:maxCount  1 ;
+        sh:name      "SignificantBits"@en ;
+        sh:nodeKind  sh:Literal ;
+        sh:path      <http://www.openmicroscopy.org/rdf/2016-06/ome_core/SignificantBits> .
+
+shapes:FileAnnotation_File
+        sh:maxCount  1 ;
+        sh:minCount  1 ;
+        sh:name      "File"@en ;
+        sh:nodeKind  sh:IRI ;
+        sh:path      <http://www.openmicroscopy.org/rdf/2016-06/ome_core/File> .
+
+shapes:Name  sh:maxCount  1 ;
+        sh:minCount  1 ;
+        sh:name      "Name"@en ;
+        sh:nodeKind  sh:Literal ;
+        sh:path      <http://www.openmicroscopy.org/rdf/2016-06/ome_core/Name> .
+
+shapes:Pixels  rdf:type  sh:NodeShape ;
+        rdfs:label      "Pixels"@en ;
+        sh:property     shapes:Pixels_SizeX , shapes:Pixels_SignificantBits , shapes:Pixels_PhysicalSizeZ , shapes:Pixels_TimeIncrement , shapes:Pixels_PhysicalSizeX , shapes:Pixels_SizeT , shapes:Pixels_SizeZ , shapes:Pixels_sha1 , shapes:Pixels_isPartOf , shapes:Pixels_Type , shapes:Pixels_SizeY , shapes:Pixels_PhysicalSizeY , shapes:Pixels_SizeC ;
+        sh:targetClass  <http://www.openmicroscopy.org/Schemas/OME/2016-06#Pixels> .
+
+shapes:CommentAnnotation
+        rdf:type        sh:NodeShape ;
+        rdfs:label      "Comment Annotation"@en ;
+        sh:property     shapes:Annotation_Value ;
+        sh:targetClass  <http://www.openmicroscopy.org/Schemas/OME/2016-06#CommentAnnotation> .
+
+shapes:Q35120_Namespace
+        dash:propertyRole  dash:LabelRole ;
+        sh:in              ( "openmicroscopy.org/omero/client/mapAnnotation" "MDE" "hms.harvard.edu/omero/forms/kvdata/MPB Annotations" "/MouseCT/Skyscan/User" "hms.harvard.edu/omero/forms/kvdata/EvoCell Annotations" "/MouseCT/" "/MouseCT/Skyscan/File name convention" "/MouseCT/Skyscan/System" "hms.harvard.edu/omero/forms/kvdata/MPI Evolutionary Biology Annotation" "/MouseCT/Skyscan/Reconstruction" "/MouseCT/Skyscan/Acquisition" ) ;
+        sh:maxCount        1 ;
+        sh:minCount        1 ;
+        sh:name            "Namespace"@en ;
+        sh:nodeKind        sh:Literal ;
+        sh:path            <http://www.openmicroscopy.org/rdf/2016-06/ome_core/Namespace> .
+
+shapes:Pixels_PhysicalSizeX
+        sh:name      "PhysicalSizeX"@en ;
+        sh:nodeKind  sh:BlankNode ;
+        sh:path      <http://www.openmicroscopy.org/rdf/2016-06/ome_core/PhysicalSizeX> .
+
+shapes:ROI_shapes  sh:minCount  1 ;
+        sh:name      "shapes"@en ;
+        sh:nodeKind  sh:IRI ;
+        sh:path      <http://www.openmicroscopy.org/rdf/2016-06/ome_core/shapes> .
+
+shapes:TagAnnotation  rdf:type  sh:NodeShape ;
+        rdfs:label      "Tag Annotation"@en ;
+        sh:property     shapes:Annotation_Value , shapes:TagAnnotation_Description ;
+        sh:targetClass  <http://www.openmicroscopy.org/Schemas/OME/2016-06#TagAnnotation> .
+
+shapes:Unique_Name  dash:propertyRole  dash:LabelRole ;
+        sh:maxCount        1 ;
+        sh:minCount        1 ;
+        sh:name            "Name"@en ;
+        sh:nodeKind        sh:Literal ;
+        sh:path            <http://www.openmicroscopy.org/rdf/2016-06/ome_core/Name> .
+
+shapes:Description
+        sh:maxCount  1 ;
+        sh:name      "Description"@en ;
+        sh:nodeKind  sh:Literal ;
+        sh:path      <http://www.openmicroscopy.org/rdf/2016-06/ome_core/Description> .
+
+shapes:MapAnnotation  rdf:type  sh:NodeShape ;
+        rdfs:label      "Map Annotation"@en ;
+        sh:property     shapes:Description , shapes:MapAnnotation_P703 , shapes:MapAnnotation_Namespace , shapes:MapAnnotation_Map ;
+        sh:targetClass  <http://www.openmicroscopy.org/Schemas/OME/2016-06#MapAnnotation> .
+
+shapes:Pixels_Type  sh:in  ( <https://ome.evolbio.mpg.de/PixelsType/6> <https://ome.evolbio.mpg.de/PixelsType/5> <https://ome.evolbio.mpg.de/PixelsType/8> <https://ome.evolbio.mpg.de/PixelsType/3> <https://ome.evolbio.mpg.de/PixelsType/9> <https://ome.evolbio.mpg.de/PixelsType/2> ) ;
+        sh:maxCount  1 ;
+        sh:minCount  1 ;
+        sh:name      "Type"@en ;
+        sh:nodeKind  sh:IRI ;
+        sh:path      <http://www.openmicroscopy.org/rdf/2016-06/ome_core/Type> .
+
+shapes:Image_hasPart  sh:class  <http://www.openmicroscopy.org/Schemas/OME/2016-06#Pixels> ;
+        sh:maxCount  1 ;
+        sh:name      "hasPart"@en ;
+        sh:nodeKind  sh:IRI ;
+        sh:path      <http://purl.org/dc/terms/hasPart> .
+
+shapes:Pixels_SizeZ  sh:maxCount  1 ;
+        sh:minCount  1 ;
+        sh:name      "SizeZ"@en ;
+        sh:nodeKind  sh:Literal ;
+        sh:path      <http://www.openmicroscopy.org/rdf/2016-06/ome_core/SizeZ> .
+
+shapes:Image  rdf:type  sh:NodeShape ;
+        rdfs:label      "Image"@en ;
+        sh:property     shapes:Name , shapes:Description , shapes:Image_AcquisitionDate , shapes:Image_series , shapes:Image_isPartOf , shapes:Image_hasPart ;
+        sh:targetClass  <http://www.openmicroscopy.org/Schemas/OME/2016-06#Image> .
+
+shapes:Pixels_isPartOf
+        sh:class     <http://www.openmicroscopy.org/Schemas/OME/2016-06#Image> ;
+        sh:maxCount  1 ;
+        sh:minCount  1 ;
+        sh:name      "isPartOf"@en ;
+        sh:nodeKind  sh:IRI ;
+        sh:path      <http://purl.org/dc/terms/isPartOf> .
+
+shapes:Pixels_SizeC  sh:in  ( 3 1 2 4 5 8 6 ) ;
+        sh:maxCount  1 ;
+        sh:minCount  1 ;
+        sh:name      "SizeC"@en ;
+        sh:nodeKind  sh:Literal ;
+        sh:path      <http://www.openmicroscopy.org/rdf/2016-06/ome_core/SizeC> .
+
+shapes:TagAnnotation_Description
+        sh:in        ( "" "Order" "Espece" "accA-sfGFPΩKm clone1" "nom vernaculaire" "yeast" "Vegerative growing cells" ) ;
+        sh:maxCount  1 ;
+        sh:minCount  1 ;
+        sh:name      "Description"@en ;
+        sh:nodeKind  sh:Literal ;
+        sh:path      <http://www.openmicroscopy.org/rdf/2016-06/ome_core/Description> .
+
+shapes:Q35120  rdf:type  sh:NodeShape ;
+        rdfs:label      "Q35120"@en ;
+        sh:property     shapes:Description , shapes:Q35120_P703 , shapes:Q35120_Namespace , shapes:Q35120_Map ;
+        sh:targetClass  <http://www.wikidata.org/entity/Q35120> .
+
+shapes:Pixels_SizeT  sh:maxCount  1 ;
+        sh:minCount  1 ;
+        sh:name      "SizeT"@en ;
+        sh:nodeKind  sh:Literal ;
+        sh:path      <http://www.openmicroscopy.org/rdf/2016-06/ome_core/SizeT> .
